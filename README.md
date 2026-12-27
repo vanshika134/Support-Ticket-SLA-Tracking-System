@@ -203,4 +203,17 @@ The project has been tested for:
 - SLA calculations and tracking
 - Dashboard metrics
 
-**Autom
+## Automated Test Results
+
+The project currently passes all 23 automated tests.
+
+- Authentication and authorization
+- Role-based access control
+- Ticket assignment and workflow
+- SLA calculations
+- Dashboard metrics
+
+## Author
+
+Vanshika Bansal  
+B.Tech CSE, Meerut Institute of Engineering & Technology
