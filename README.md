@@ -1,33 +1,39 @@
 # Enterprise Support Ticket & SLA Tracking System
 
-A web-based support ticket management platform built with Python and FastAPI. It helps organizations manage employee support requests, assign tickets to support agents, track ticket progress, and monitor Service Level Agreements (SLAs).
+A role-based web application built with **Python, FastAPI, and SQLite** to manage organizational support requests, assign tickets to support agents, track ticket progress, and monitor Service Level Agreements (SLAs).
+
+The system provides separate dashboards and permissions for Administrators, Support Agents, and Employees.
 
 ## Features
 
-### Authentication and Authorization
+### 1. Authentication & Authorization
 - JWT-based authentication
 - Secure password hashing
-- Role-based access control
-- Administrator, Support Agent, and Employee roles
+- Role-based access control (RBAC)
+- Three user roles: Administrator, Support Agent, and Employee
 - Account activation and deactivation
 
-### Ticket Management
+### 2. Ticket Management
 - Create and view support tickets
-- Automatically generated ticket numbers
+- Automatically generated ticket IDs
 - Ticket categories and priorities
 - Assign and reassign tickets to support agents
 - Search and filter tickets
 - Role-based ticket visibility
 
-### Ticket Workflow
-- Open
-- Assigned
-- In Progress
-- Resolved
-- Closed
-- Reopened
+### 3. Ticket Workflow
 
-### SLA Tracking
+Tickets follow a structured workflow:
+
+`Open → Assigned → In Progress → Resolved → Closed`
+
+- Reopening supported where permitted
+- Status transition validation
+- Activity history for ticket updates
+
+### 4. SLA Tracking
+
+Each ticket receives an SLA deadline based on its priority.
 
 | Priority | SLA Target |
 |---|---:|
@@ -36,33 +42,34 @@ A web-based support ticket management platform built with Python and FastAPI. It
 | Medium | 48 hours |
 | Low | 72 hours |
 
-SLA statuses:
+SLA monitoring includes:
 - On Track
 - Due Soon
 - Overdue
 - Completed
 
-### Additional Features
+### 5. Additional Features
 - Ticket comments
 - Ticket activity and audit history
 - In-app notifications
 - Role-specific dashboards
-- User management
+- User and role management
 - Soft user deactivation
 
 ## Technology Stack
 
-- Python
-- FastAPI
-- SQLAlchemy
-- SQLite
-- Pydantic
-- JWT Authentication
-- HTML5
-- CSS3
-- JavaScript
-- Jinja2
-- Pytest
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| FastAPI | REST API and web framework |
+| SQLAlchemy | Database ORM |
+| SQLite | Database |
+| Pydantic | Data validation |
+| JWT | Authentication |
+| HTML5 & CSS3 | Frontend |
+| JavaScript | Frontend interactions |
+| Jinja2 | Template rendering |
+| Pytest | Automated testing |
 
 ## Project Structure
 
@@ -88,7 +95,7 @@ Support-Ticket-System/
 └── README.md
 ```
 
-## Installation and Setup
+## Installation & Setup
 
 ### 1. Clone the repository
 
@@ -103,7 +110,7 @@ cd Support-Ticket-SLA-Tracking-System
 python -m venv .venv
 ```
 
-Activate on Windows:
+Activate it on Windows:
 
 ```powershell
 .venv\Scripts\activate
@@ -119,14 +126,14 @@ pip install -r requirements.txt
 
 Create a `.env` file in the project root using `.env.example` as a reference.
 
-Configure a strong random secret key:
+Example configuration:
 
 ```env
 SECRET_KEY=your_random_secret_key
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 ```
 
-Never commit your actual `.env` file.
+Use a strong random secret key. Never commit your actual `.env` file.
 
 ### 5. Initialize demo data
 
@@ -136,9 +143,9 @@ For a fresh database, run:
 python seed_demo.py
 ```
 
-This creates demo users and sample tickets, including tickets with different statuses and SLA conditions.
+This initializes demo users and sample tickets with different statuses and SLA conditions.
 
-Do not rerun the seed script against an existing database unless you intend to reset or recreate its demo data.
+**Note:** Run the seed script only when initializing a fresh demo database. Avoid rerunning it against an existing database unless you intend to recreate demo data.
 
 ### 6. Start the application
 
@@ -146,39 +153,37 @@ Do not rerun the seed script against an existing database unless you intend to r
 uvicorn app.main:app --reload
 ```
 
-Open the following URLs:
+Open the application:
 
-- Application: http://127.0.0.1:8000/
-- API documentation: http://127.0.0.1:8000/docs
+- Web Application: http://127.0.0.1:8000/
+- API Documentation: http://127.0.0.1:8000/docs
 
-## Running Tests
+## User Roles
 
-Run the automated test suite:
-
-```bash
-pytest -v
-```
-
-Latest verified result:
-
-**23 passed, 0 failed.**
+| Role | Permissions |
+|---|---|
+| Administrator | Manage users, roles, ticket assignments, and system-wide tickets |
+| Support Agent | View assigned tickets, update ticket status, and add comments |
+| Employee | Create tickets, view own tickets, and add comments |
 
 ## API Endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | POST | `/api/auth/login` | User login |
-| GET | `/api/auth/me` | Current user |
+| GET | `/api/auth/me` | Get current user |
 | POST | `/api/tickets` | Create ticket |
-| GET | `/api/tickets` | List tickets |
-| GET | `/api/tickets/{id}` | Ticket details |
+| GET | `/api/tickets` | List accessible tickets |
+| GET | `/api/tickets/{id}` | Get ticket details |
 | PATCH | `/api/tickets/{id}/assign` | Assign ticket |
 | PATCH | `/api/tickets/{id}/status` | Update ticket status |
 | POST | `/api/tickets/{id}/comments` | Add comment |
-| GET | `/api/tickets/{id}/history` | View audit history |
-| GET | `/api/dashboard/summary` | Dashboard metrics |
-| GET | `/api/tickets/{id}/sla` | SLA information |
-| GET | `/api/users` | List users (Admin) |
+| GET | `/api/tickets/{id}/history` | View activity history |
+| GET | `/api/dashboard/summary` | Get dashboard metrics |
+| GET | `/api/tickets/{id}/sla` | Get SLA information |
+| GET | `/api/users` | List users (Administrator) |
+
+Refer to `/docs` for interactive API documentation.
 
 ## Security
 
@@ -190,30 +195,56 @@ Latest verified result:
 - Inactive accounts cannot authenticate.
 - Environment secrets and local database files are excluded from Git.
 
-## Testing and Verification
+## Testing
+
+Run the automated test suite:
+
+```bash
+pytest -v
+```
+
+### Latest Verified Results
+
+**23 passed, 0 failed**
 
 The project has been tested for:
 
 - Authentication and authorization
-- Role-based permissions
+- Role-based access control
 - Ticket creation and assignment
 - Ticket status transitions
-- Employee ticket closure
-- Comments and activity history
 - SLA calculations and tracking
+- Comments and activity history
 - Dashboard metrics
 
-## Automated Test Results
+Manual verification also covered Admin, Support Agent, and Employee workflows.
 
-The project currently passes all 23 automated tests.
+## Screenshots
 
-- Authentication and authorization
-- Role-based access control
-- Ticket assignment and workflow
-- SLA calculations
-- Dashboard metrics
+Add screenshots of the following application pages to a `screenshots/` folder and link them here:
+
+- Admin Dashboard
+- Support Agent Dashboard
+- Employee Dashboard
+- Ticket Details and Activity History
+- Administration Panel
+- Ticket List and Filters
+
+## Future Enhancements
+
+- Email notifications
+- Advanced SLA analytics and reporting
+- Improved dashboard visualizations
+- Deployment to a cloud hosting platform
 
 ## Author
 
-Vanshika Bansal  
-B.Tech CSE, Meerut Institute of Engineering & Technology
+**Vanshika Bansal**  
+B.Tech Computer Science & Engineering  
+Meerut Institute of Engineering & Technology
+
+GitHub: [vanshika134](https://github.com/vanshika134)
+
+---
+
+*Built as a Python development internship project.*
