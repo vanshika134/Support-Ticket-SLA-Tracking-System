@@ -5,7 +5,7 @@ from fastapi.templating import Jinja2Templates
 from fastapi import FastAPI, Depends, HTTPException
 from datetime import date, datetime, time, timedelta
 from sqlalchemy.orm import Session
-
+import uuid
 from app.database import engine, get_db, Base
 from app.models.ticket import Ticket
 from app.models.user import User
@@ -129,10 +129,8 @@ def create_ticket(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    ticket_count = db.query(Ticket).count()
-
     new_ticket = Ticket(
-        ticket_number=f"TCK-{1001 + ticket_count}",
+        ticket_number=f"TMP-{uuid.uuid4().hex[:16]}",
         title=ticket.title,
         description=ticket.description,
         category=ticket.category,
@@ -142,22 +140,29 @@ def create_ticket(
         sla_due_at=calculate_sla_due(ticket.priority)
     )
 
-    db.add(new_ticket)
-    db.flush()
+    try:
+        db.add(new_ticket)
+        db.flush()
 
-    # Record ticket creation in audit history
-    db.add(TicketEvent(
-        ticket_id=new_ticket.id,
-        actor_id=current_user.id,
-        event_type="TICKET_CREATED",
-        old_value=None,
-        new_value=new_ticket.status
-    ))
+        # Generate a ticket number using its unique database ID
+        new_ticket.ticket_number = f"TCK-{1000 + new_ticket.id}"
 
-    db.commit()
-    db.refresh(new_ticket)
+        db.add(TicketEvent(
+            ticket_id=new_ticket.id,
+            actor_id=current_user.id,
+            event_type="TICKET_CREATED",
+            old_value=None,
+            new_value=new_ticket.status
+        ))
 
-    return new_ticket
+        db.commit()
+        db.refresh(new_ticket)
+
+        return new_ticket
+
+    except Exception:
+        db.rollback()
+        raise
 
 
 
@@ -281,6 +286,12 @@ def assign_ticket(
         raise HTTPException(
             status_code=404,
             detail="Ticket not found"
+        )
+
+    if ticket.status == "Closed":
+        raise HTTPException(
+            status_code=400,
+            detail="Closed tickets cannot be reassigned"
         )
 
     agent = db.query(User).filter(
