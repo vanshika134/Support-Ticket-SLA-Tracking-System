@@ -93,8 +93,8 @@ Support-Ticket-System/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd Support-Ticket-System
+git clone https://github.com/vanshika134/Support-Ticket-SLA-Tracking-System.git
+cd Support-Ticket-SLA-Tracking-System
 ```
 
 ### 2. Create a virtual environment
