@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | SupportDesk</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <h2>SupportDesk</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/tickets">Tickets</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>My Notifications</h1>
+        <p>Updates about ticket assignments, comments and status changes.</p>
+
+        <section class="table-card">
+            <button id="refreshNotifications" type="button">
+                Refresh
+            </button>
+
+            <div id="notificationsList">
+                Loading notifications...
+            </div>
+
+            <p id="notificationMessage"></p>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

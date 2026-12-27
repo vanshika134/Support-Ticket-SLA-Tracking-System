@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | SupportDesk</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>SupportDesk</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/tickets">Tickets</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Administration Panel</h1>
+        <p>Manage users, roles, account access and ticket assignments.</p>
+
+        <section class="form-card">
+            <h2>Assign Ticket to Support Agent</h2>
+
+            <form id="assignTicketForm">
+                <label for="assignTicketSelect">Select Ticket</label>
+                <select id="assignTicketSelect" required>
+                    <option value="">Select ticket</option>
+                </select>
+
+                <label for="assignAgentSelect">Select Support Agent</label>
+                <select id="assignAgentSelect" required>
+                    <option value="">Select agent</option>
+                </select>
+
+                <button type="submit">Assign Ticket</button>
+            </form>
+
+            <p id="assignTicketMessage"></p>
+        </section>
+
+        <section class="form-card">
+            <h2>Create User</h2>
+
+            <form id="adminCreateUserForm">
+                <label for="adminUserName">Full Name</label>
+                <input id="adminUserName" required minlength="2">
+
+                <label for="adminUserEmail">Email</label>
+                <input id="adminUserEmail" type="email" required>
+
+                <label for="adminUserPassword">Temporary Password</label>
+                <input id="adminUserPassword" type="password"
+                       minlength="8" required>
+
+                <label for="adminUserRole">Role</label>
+                <select id="adminUserRole" required>
+                    <option value="">Select role</option>
+                    <option>Employee</option>
+                    <option>Support Agent</option>
+                    <option>Administrator</option>
+                </select>
+
+                <button type="submit">Create User</button>
+            </form>
+
+            <p id="adminCreateMessage"></p>
+        </section>
+
+        <section class="table-card">
+            <h2>Manage Users</h2>
+
+            <button id="reloadUsersButton" type="button">
+                Refresh Users
+            </button>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Active</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="6">Loading users...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="adminUsersMessage"></p>
+        </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

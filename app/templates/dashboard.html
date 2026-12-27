@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SupportDesk</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>SupportDesk</h2>
+        <div>
+            <span id="userName">Loading...</span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Dashboard</h1>
+        <p id="userRole">Loading your account...</p>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Tickets</h3>
+                <p id="totalTickets">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Open</h3>
+                <p id="openTickets">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Assigned</h3>
+                <p id="assignedTickets">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>In Progress</h3>
+                <p id="progressTickets">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Resolved</h3>
+                <p id="resolvedTickets">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Overdue</h3>
+                <p id="overdueTickets">0</p>
+            </div>
+        </section>
+
+        <section class="dashboard-actions">
+            <h2>Quick Actions</h2>
+            <button onclick="window.location.href='/tickets/new'">
+                Create New Ticket
+            </button>
+            <button onclick="window.location.href='/tickets'">
+                View Tickets
+            </button>
+            <button onclick="window.location.href='/admin'">
+                Admin Panel
+            </button>
+            <button onclick="window.location.href='/notifications'">
+                My Notifications
+            </button>
+        </section>
+
+        <p id="dashboardMessage"></p>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

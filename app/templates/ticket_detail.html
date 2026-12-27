@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Details | SupportDesk</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>SupportDesk</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/tickets">All Tickets</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Ticket Details</h1>
+        <p id="detailMessage">Loading ticket...</p>
+
+        <section class="form-card">
+            <h2 id="detailTitle">Ticket</h2>
+            <p><strong>Ticket ID:</strong> <span id="detailNumber"></span></p>
+            <p><strong>Description:</strong></p>
+            <p id="detailDescription"></p>
+
+            <div class="detail-grid">
+                <p><strong>Category:</strong> <span id="detailCategory"></span></p>
+                <p><strong>Priority:</strong> <span id="detailPriority"></span></p>
+                <p><strong>Status:</strong> <span id="detailStatus"></span></p>
+                <p><strong>Created:</strong> <span id="detailCreated"></span></p>
+                <p><strong>SLA Due:</strong> <span id="detailDue"></span></p>
+                <p><strong>SLA Status:</strong> <span id="detailSla"></span></p>
+            </div>
+        </section>
+
+        <section class="form-card">
+            <h2>Update Ticket Status</h2>
+            <select id="newTicketStatus">
+                <option value="">Select new status</option>
+                <option>In Progress</option>
+                <option>Resolved</option>
+                <option>Closed</option>
+                <option>Reopened</option>
+            </select>
+            <button id="updateStatusButton">Update Status</button>
+            <p id="statusMessage"></p>
+        </section>
+
+        <section class="form-card">
+            <h2>Comments</h2>
+            <div id="commentsList">Loading comments...</div>
+
+            <form id="commentForm">
+                <label for="commentContent">Add a comment</label>
+                <textarea id="commentContent"
+                          rows="4"
+                          maxlength="2000"
+                          required></textarea>
+                <button type="submit">Post Comment</button>
+            </form>
+            <p id="commentMessage"></p>
+        </section>
+
+        <section class="form-card">
+            <h2>Activity History</h2>
+            <div id="historyList">Loading activity history...</div>
+        </section>
+    </main>
+
+    <script>
+        const TICKET_ID = {{ ticket_id }};
+    </script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
